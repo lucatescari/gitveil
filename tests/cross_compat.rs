@@ -32,15 +32,9 @@ macro_rules! skip_without_git_crypt {
 
 /// Get the path to the compiled gitveil binary.
 fn gitveil_bin() -> PathBuf {
-    let mut path = std::env::current_exe()
-        .expect("cannot get test exe path")
-        .parent()
-        .expect("cannot get parent")
-        .parent()
-        .expect("cannot get grandparent")
-        .to_path_buf();
-    path.push("gitveil");
-    path
+    // Cargo sets this for integration tests; it stays correct across
+    // target-dir layout changes and includes `.exe` on Windows.
+    PathBuf::from(env!("CARGO_BIN_EXE_gitveil"))
 }
 
 /// Run gitveil with the given args in the given directory.
