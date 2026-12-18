@@ -12,15 +12,9 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 
 fn gitveil_bin() -> PathBuf {
-    let mut path = std::env::current_exe()
-        .expect("cannot get test exe path")
-        .parent()
-        .expect("cannot get parent")
-        .parent()
-        .expect("cannot get grandparent")
-        .to_path_buf();
-    path.push("gitveil");
-    path
+    // Cargo sets this for integration tests; it stays correct across
+    // target-dir layout changes and includes `.exe` on Windows.
+    PathBuf::from(env!("CARGO_BIN_EXE_gitveil"))
 }
 
 fn gitveil(dir: &Path, args: &[&str]) -> Output {
